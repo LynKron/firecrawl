@@ -278,7 +278,7 @@ const isValidUrl = (urlString: string): boolean => {
 const scrapePage = async (
   page: Page,
   url: string,
-  waitUntil: 'load' | 'networkidle',
+  waitUntil: 'load' | 'networkidle' | 'domcontentloaded',
   waitAfterLoad: number,
   timeout: number,
   checkSelector: string | undefined,
@@ -427,7 +427,7 @@ app.post('/scrape', async (req: Request, res: Response) => {
     const result = await scrapePage(
       page,
       url,
-      'load',
+      'domcontentloaded',
       wait_after_load,
       timeout,
       check_selector,
