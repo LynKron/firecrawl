@@ -10,6 +10,8 @@ RUN corepack enable
 # Build Go shared library
 FROM golang:1.24 AS go-build
 WORKDIR /app
+ARG GOPROXY=https://proxy.golang.org,direct
+ENV GOPROXY=${GOPROXY}
 COPY sharedLibs/go-html-to-md ./sharedLibs/go-html-to-md
 
 RUN cd sharedLibs/go-html-to-md && \

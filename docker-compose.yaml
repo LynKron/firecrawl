@@ -4,7 +4,10 @@ x-common-service: &common-service
   # NOTE: If you don't want to build the service locally,
   # comment out the build: statement and uncomment the image: statement
   # image: ghcr.io/firecrawl/firecrawl
-  build: apps/api
+  build:
+    context: apps/api
+    args:
+      GOPROXY: ${GOPROXY:-https://goproxy.cn,direct}
 
   ulimits:
     nofile:
